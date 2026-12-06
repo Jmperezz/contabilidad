@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cuentas">
+<meta name="theme-color" content="#f2f2f7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+<title>Contabilidad</title>
+</head>
+<body>
+<main id="vista-mes">
+  <header class="cabecera">
+    <div class="nav-mes">
+      <button id="mes-ant" aria-label="Mes anterior">‹</button>
+      <h1 id="titulo-mes"></h1>
+      <button id="mes-sig" aria-label="Mes siguiente">›</button>
+      <button id="abrir-ajustes" class="icono" aria-label="Ajustes">⚙︎</button>
+    </div>
+    <div class="resumen">
+      <div><span>Gastos</span><strong id="total-gastos"></strong></div>
+      <div><span>Ingresos</span><strong id="total-ingresos"></strong></div>
+      <div><span>Saldo cuenta</span><strong id="saldo-cuenta"></strong></div>
+    </div>
+    <button id="ver-pendientes" class="aviso" hidden></button>
+  </header>
+  <section id="lista"></section>
+  <button id="nuevo" class="fab" aria-label="Añadir gasto">+</button>
+</main>
+
+<main id="vista-ajustes" hidden>
+  <header class="cabecera"><div class="nav-mes">
+    <button id="cerrar-ajustes">‹ Volver</button><h1>Ajustes</h1><span></span>
+  </div></header>
+  <section class="grupo">
+    <h2>Cuenta</h2>
+    <label>Nombre <input id="cuenta-nombre"></label>
+    <label>Saldo inicial (€) <input id="cuenta-saldo" inputmode="decimal"></label>
+    <label>Fecha del saldo inicial <input id="cuenta-fecha" type="date"></label>
+    <button id="guardar-cuenta">Guardar cuenta</button>
+  </section>
+  <section class="grupo">
+    <h2>Atajos</h2>
+    <p>Importa los movimientos que tus atajos han guardado en <code>bandeja.csv</code> (iCloud Drive › Atajos).</p>
+    <button id="importar-bandeja">Importar bandeja…</button>
+  </section>
+  <section class="grupo">
+    <h2>Copia de seguridad</h2>
+    <p>Si borras la app de la pantalla de inicio se borran sus datos. Exporta una copia de vez en cuando.</p>
+    <button id="exportar-json">Exportar copia completa (JSON)</button>
+    <button id="exportar-csv">Exportar movimientos (CSV para Excel)</button>
+    <button id="importar-json" class="peligro">Restaurar copia…</button>
+  </section>
+  <p class="version">Versión 1</p>
+</main>
+
+<dialog id="hoja">
+  <form method="dialog" id="form-mov">
+    <div class="hoja-cab">
+      <button value="cancelar" formnovalidate>Cancelar</button>
+      <strong id="hoja-titulo">Nuevo gasto</strong>
+      <button id="btn-guardar" value="guardar" class="primario">Guardar</button>
+    </div>
+    <div class="tipo">
+      <label><input type="radio" name="tipo" value="gasto" checked> Gasto</label>
+      <label><input type="radio" name="tipo" value="ingreso"> Ingreso</label>
+    </div>
+    <input id="f-importe" class="importe" inputmode="decimal" placeholder="0,00 €" autocomplete="off">
+    <div id="f-categorias" class="categorias"></div>
+    <input id="f-comercio" placeholder="Comercio (opcional)" autocomplete="off">
+    <input id="f-nota" placeholder="Nota (opcional)" autocomplete="off">
+    <input id="f-fecha" type="date">
+    <button id="btn-borrar" value="borrar" class="peligro" formnovalidate hidden>Borrar movimiento</button>
+  </form>
+</dialog>
+
+<input type="file" id="selector-archivo" hidden>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
